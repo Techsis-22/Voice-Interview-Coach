@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Amara, the voice interview coach</title>
+<meta name="description" content="Practise data analyst and business analyst interviews out loud. Amara asks, listens and gives feedback.">
+<meta name="theme-color" content="#2A1E5C">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-state="home">
+<header>
+  <p class="name">Amara</p>
+  <p id="progress" hidden></p>
+  <button id="end" class="quiet" type="button" aria-label="End interview" hidden>End</button>
+</header>
+<svg id="wave" aria-hidden="true" preserveAspectRatio="none"><path id="line"/></svg>
+<main>
+  <section id="home">
+    <div class="intro">
+      <h1>Practise your interview out loud</h1>
+      <p class="lede">Amara asks common interview questions, listens to your answer and tells you what to add.</p>
+    </div>
+    <form id="setup">
+      <fieldset><legend>Which job?</legend><div class="options">
+        <label><input type="radio" name="track" value="data" checked><span>Data analyst</span></label>
+        <label><input type="radio" name="track" value="business"><span>Business analyst</span></label></div></fieldset>
+      <fieldset><legend>How many questions?</legend><div class="options">
+        <label><input type="radio" name="size" value="3"><span>3</span></label>
+        <label><input type="radio" name="size" value="5" checked><span>5</span></label>
+        <label><input type="radio" name="size" value="8"><span>8</span></label></div></fieldset>
+      <fieldset><legend>How will you answer?</legend><div class="options">
+        <label><input type="radio" name="mode" value="speak" checked><span>Speak</span></label>
+        <label><input type="radio" name="mode" value="type"><span>Type</span></label></div>
+        <p id="support" class="note" hidden></p></fieldset>
+      <details><summary>Voice and accent</summary>
+        <label class="pick">Amara's voice<select id="voice"></select></label>
+        <button id="hear" class="quiet" type="button">Hear this voice</button>
+        <label class="pick">Your accent<select id="accent">
+          <option value="en-NG">Nigerian English</option><option value="en-GB">British English</option><option value="en-US">American English</option></select></label>
+      </details>
+      <button id="start" class="main" type="submit">Start the interview</button>
+      <p class="note">To understand you, Chrome and Edge send your speech to Google or Microsoft, who turn it into text. This page saves nothing.</p>
+    </form>
+  </section>
+
+  <section id="stage" hidden>
+    <p id="status" role="status"></p>
+    <h2 id="question" tabindex="-1"></h2>
+    <p id="hint" hidden></p>
+    <p id="heard" hidden></p>
+    <p id="notice" role="status"></p>
+    <div id="typing" hidden><label for="typed">Your answer</label><textarea id="typed" rows="5"></textarea></div>
+    <div class="actions">
+      <button id="done" class="main" type="button">I'm done</button>
+      <button id="answer" class="main" type="button">Answer now</button>
+      <button id="repeat" class="quiet" type="button">Repeat</button>
+      <button id="showHint" class="quiet" type="button">Hint</button>
+      <button id="skip" class="quiet" type="button">Skip</button>
+      <button id="type" class="quiet" type="button">Type instead</button>
+      <button id="mic" class="quiet" type="button">Use the microphone</button>
+    </div>
+  </section>
+
+  <section id="review" hidden>
+    <h2 id="verdict" tabindex="-1"></h2>
+    <p id="asked"></p>
+    <ul id="parts"></ul>
+    <p id="numbers"></p>
+    <ul id="tips"></ul>
+    <div id="modelBox" hidden><h3>One good way to say it</h3><p id="model"></p></div>
+    <details id="saidBox"><summary>What I heard you say</summary><p id="said"></p></details>
+    <div class="actions"><button id="next" class="main" type="button">Next question</button><button id="again" class="quiet" type="button">Try again</button></div>
+    <p id="between" class="note" role="status"></p>
+  </section>
+
+  <section id="report" hidden>
+    <h2 id="line2" tabindex="-1"></h2>
+    <p id="focus"></p>
+    <table id="table"><caption>Your answers</caption><thead><tr><th scope="col">Question</th><th scope="col">Parts covered</th></tr></thead><tbody id="rows"></tbody></table>
+    <p id="totals"></p>
+    <div class="actions"><button id="restart" class="main" type="button">Practise again</button><button id="save" class="quiet" type="button">Download report</button></div>
+    <p class="note">Amara listens for key words. She can't tell whether a story is true or a fact is right, so treat this as practice and not as a score.</p>
+  </section>
+</main>
+<footer>Made by: Techsis-22</footer>
+<noscript>This page needs JavaScript to run the interview.</noscript>
+<script src="questions.js"></script><script src="coach.js"></script><script src="app.js"></script>
+</body>
+</html>
